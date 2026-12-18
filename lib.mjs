@@ -264,7 +264,7 @@ export function terraform(inv) {
 }
 
 export default {
-  platform: 'netlify', title: 'Netlify', tool: 'netlify-export', version: VERSION, projectNoun: 'site',
+  platform: 'netlify', title: 'Netlify', tool: 'netlify-export', version: VERSION, projectNoun: 'site', composeEnvironments: ['production'],
   auth: 'NETLIFY_AUTH_TOKEN (app.netlify.com/user/applications#personal-access-tokens) or `netlify login`.',
   listProjects: listSites, inventory, terraform,
 };

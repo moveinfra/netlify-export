@@ -26,7 +26,7 @@ try {
     assert.ok(!NEVER.test(c), `secret or credential leaked into ${f}: ${c.match(NEVER)}`);
   }
   const md = readFileSync(out + 'inventory.md', 'utf8');
-  const compose = readFileSync(out + 'docker-compose.production.yml', 'utf8');
+  const compose = readFileSync(out + 'docker-compose.yml', 'utf8');
   assert.match(md, /Workspace: acme/);
   assert.match(md, /\| shop-front \| App built from Git, nf_team_dev \| acme\/shop-front\/web \| READY \|/);
   assert.match(md, /PostgreSQL database \(managed by Netlify\)/);
@@ -43,7 +43,7 @@ try {
   assert.match(compose, /NETLIFY_DATABASE_URL: postgresql:\/\/\$\{POSTGRES_USER\}:\$\{POSTGRES_PASSWORD\}@netlify-db:5432\/\$\{POSTGRES_DB\}/);
   assert.match(compose, /command: npx next start/);
   assert.match(compose, /restart: "no"/);
-  const dotenv = readFileSync(out + '.env.example.production', 'utf8');
+  const dotenv = readFileSync(out + '.env.example', 'utf8');
   for (const k of ['STRIPE_SECRET_KEY', 'SESSION_SECRET', 'ADMIN', 'POSTGRES_PASSWORD']) assert.match(dotenv, new RegExp('^' + k + '=$', 'm'));
   assert.match(readFileSync(out + 'inventory.md', 'utf8'), /## Environment: deploy-preview/);
   assert.match(readFileSync(out + 'inventory.json', 'utf8'), /"LOG_LEVEL": "debug"/);
