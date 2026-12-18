@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.moveinfra/netlify-export",
+  "title": "Netlify Export",
+  "description": "Read-only Netlify site inventory, docker-compose draft and Terraform to move it elsewhere.",
+  "repository": {
+    "url": "https://github.com/moveinfra/netlify-export",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/moveinfra/netlify-export",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "netlify-export",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "NETLIFY_AUTH_TOKEN",
+          "description": "Netlify personal access token (app.netlify.com/user/applications). Read-only use.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
